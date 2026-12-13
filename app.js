@@ -22,13 +22,16 @@
     }
   })();
 
-  /* One anonymous page-load count so the link can be shared and the total read
-     at https://abacus.jasoncameron.dev/get/zyad246-comp213/visits
+  /* Counts arrivals at the site, not pages read: only the landing page counts.
+     Read the total at https://abacus.jasoncameron.dev/get/zyad246-comp213/opens
      Nothing is stored in the visitor's browser and nothing shows on the page. */
   (function () {
     try {
       if (!window.fetch) return;
-      fetch("https://abacus.jasoncameron.dev/hit/zyad246-comp213/visits", {
+      var p = location.pathname;
+      var last = p.substring(p.lastIndexOf("/") + 1);
+      if (last !== "" && !/^index\.html?$/i.test(last)) return;
+      fetch("https://abacus.jasoncameron.dev/hit/zyad246-comp213/opens", {
         cache: "no-store", keepalive: true, mode: "cors", credentials: "omit"
       }).catch(function () {});
     } catch (e) { /* counting must never break the page */ }
